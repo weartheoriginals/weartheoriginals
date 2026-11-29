@@ -22,6 +22,7 @@ const arrowClass =
 export default function SwipeProductCard({ product }: { product: SwipeProductCardData }) {
   const scroller = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
+  const [progress, setProgress] = useState(0);
   const images = product.images.length ? product.images : [product.imageUrl];
   const many = images.length > 1;
   const href = `/p/${product.slug}`;
@@ -30,6 +31,8 @@ export default function SwipeProductCard({ product }: { product: SwipeProductCar
     const el = scroller.current;
     if (!el) return;
     setIndex(Math.round(el.scrollLeft / el.clientWidth));
+    const max = el.scrollWidth - el.clientWidth;
+    setProgress(max > 0 ? el.scrollLeft / max : 0);
   }
 
   function go(dir: 1 | -1) {
@@ -68,6 +71,18 @@ export default function SwipeProductCard({ product }: { product: SwipeProductCar
 
         {product.isBestSeller && <BestSellerBadge corner />}
 
+        {many && (
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-white/50">
+            <span
+              className="absolute inset-y-0 bg-espresso"
+              style={{
+                width: `${100 / images.length}%`,
+                left: `${progress * (100 - 100 / images.length)}%`,
+              }}
+            />
+          </div>
+        )}
+
         {many && index > 0 && (
           <button type="button" aria-label="Previous image" onClick={() => go(-1)} className={`${arrowClass} left-2`}>
             <Chevron dir="left" />
@@ -77,17 +92,6 @@ export default function SwipeProductCard({ product }: { product: SwipeProductCar
           <button type="button" aria-label="Next image" onClick={() => go(1)} className={`${arrowClass} right-2`}>
             <Chevron dir="right" />
           </button>
-        )}
-
-        {many && (
-          <div className="pointer-events-none absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-1.5">
-            {images.map((_, i) => (
-              <span
-                key={i}
-                className={`h-1.5 w-1.5 rounded-full transition-colors ${i === index ? 'bg-white' : 'bg-white/50'}`}
-              />
-            ))}
-          </div>
         )}
       </div>
 
