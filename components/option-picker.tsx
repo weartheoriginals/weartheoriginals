@@ -48,13 +48,11 @@ export default function OptionPicker({
         type="button"
         onClick={open}
         aria-haspopup="dialog"
-        aria-label={`Select ${label}`}
-        className="mt-3 flex w-full items-center justify-between border border-espresso/20 bg-ivory px-4 py-3.5 text-left text-base text-espresso transition-colors hover:border-espresso/50 focus:border-brass focus:outline-none"
+        aria-label={`Select ${label}, current: ${value}`}
+        className="flex w-full flex-col items-center justify-center gap-0.5 border border-espresso px-3 py-2.5 text-center font-mono-label uppercase text-espresso transition-colors hover:bg-espresso hover:text-ivory focus:outline-none focus-visible:ring-1 focus-visible:ring-brass"
       >
-        <span>{value}</span>
-        <svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-          <path d="M1 1.5l5 5 5-5" />
-        </svg>
+        <span className="text-[9px] tracking-widest opacity-60">{label}</span>
+        <span className="wrap-break-word text-[11px] leading-tight tracking-widest">{value}</span>
       </button>
 
       {mounted &&

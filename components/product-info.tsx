@@ -8,8 +8,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import BestSellerBadge from './best-seller-badge';
-import Price from './price';
 import OptionPicker from './option-picker';
+import Price from './price';
 import StarRating from './star-rating';
 
 export default function ProductInfo({
@@ -123,10 +123,17 @@ export default function ProductInfo({
       </div>
 
       {attrs.length > 0 && (
-        <div className="mt-6 border-t border-espresso/10 pt-6 space-y-7">
+        <div
+          className={`mt-6 grid gap-3 border-t border-espresso/10 pt-6 ${
+            attrs.length === 1 ? 'grid-cols-1' : 'grid-cols-2'
+          }`}
+        >
           {attrs.map(attr => (
             <div key={attr}>
-              <p className="text-sm text-espresso">{attr}</p>
+              {/* <div className="flex items-baseline justify-between">
+                <p className="text-sm text-umber">{attr}</p>
+                <p className="text-base font-medium text-espresso">{selections[attr]}</p>
+              </div> */}
 
               <OptionPicker
                 label={attr}
@@ -183,7 +190,7 @@ export default function ProductInfo({
         <p className="text-sm text-umber">Want this customized?</p>
         <Link
           href={`/custom?product=${product.slug}`}
-          className="mt-2 inline-block font-mono-label text-xs uppercase tracking-widest text-espresso border-b border-espresso/40 pb-0.5 hover:border-espresso transition-colors"
+          className="mt-3 flex w-full items-center justify-center border border-espresso px-5 py-3.5 font-mono-label text-[12px] uppercase tracking-widest text-espresso transition-colors hover:bg-espresso hover:text-ivory"
         >
           Request Customization
         </Link>
