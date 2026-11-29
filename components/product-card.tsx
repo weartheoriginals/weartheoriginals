@@ -1,6 +1,7 @@
 import { getFinalPrice } from '@/lib/product-ui';
 import Link from 'next/link';
 import BestSellerBadge from './best-seller-badge';
+import Price from './price';
 
 export type ProductCardData = {
   slug: string;
@@ -11,14 +12,6 @@ export type ProductCardData = {
   isBestSeller?: boolean;
   discountPercent?: number;
 };
-
-function formatPrice(amount: number) {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
-  }).format(amount);
-}
 
 export default function ProductCard({
   product,
@@ -54,7 +47,7 @@ export default function ProductCard({
           {product.name}
         </h3>
         <p className={`mt-1 font-mono-label text-umber ${isCompact ? 'text-[11px]' : 'text-[13px]'}`}>
-          {formatPrice(product.price)}
+          <Price amount={product.price} />
         </p>
         {product.tag && <p className="mt-1 font-mono-label text-[10px] uppercase text-brass">{product.tag}</p>}
       </div>

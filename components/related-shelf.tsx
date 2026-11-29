@@ -4,15 +4,8 @@ import { getFinalPrice, type RelatedCard } from '@/lib/product-ui';
 import Link from 'next/link';
 import { useRef } from 'react';
 import BestSellerBadge from './best-seller-badge';
+import Price from './price';
 import StarRating from './star-rating';
-
-function formatPrice(amount: number) {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
-  }).format(amount);
-}
 
 function Arrow({ dir, onClick }: { dir: 1 | -1; onClick: () => void }) {
   return (
@@ -66,8 +59,12 @@ export default function RelatedShelf({ products }: { products: RelatedCard[] }) 
               </div>
               <p className="mt-3 text-sm text-espresso">{p.name}</p>
               <p className="mt-1 font-mono-label text-sm text-umber">
-                {formatPrice(getFinalPrice(p.price, p.discountPercent))}
-                {p.discountPercent > 0 && <span className="ml-2 line-through opacity-60">{formatPrice(p.price)}</span>}
+                <Price amount={getFinalPrice(p.price, p.discountPercent)} />
+                {p.discountPercent > 0 && (
+                  <span className="ml-2 line-through opacity-60">
+                    <Price amount={p.price} />
+                  </span>
+                )}
               </p>
               <div className="mt-1.5">
                 <StarRating compact rating={p.rating} count={p.count} />

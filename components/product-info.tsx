@@ -8,16 +8,9 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import BestSellerBadge from './best-seller-badge';
+import Price from './price';
 import OptionPicker from './option-picker';
 import StarRating from './star-rating';
-
-function formatPrice(amount: number) {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
-  }).format(amount);
-}
 
 export default function ProductInfo({
   product,
@@ -104,10 +97,14 @@ export default function ProductInfo({
       <h1 className="mt-2 font-display font-light text-3xl md:text-4xl text-espresso">{product.name}</h1>
 
       <div className="mt-6 flex items-baseline gap-3">
-        <p className="font-display text-2xl text-espresso">{formatPrice(finalPrice)}</p>
+        <p className="font-display text-2xl text-espresso">
+          <Price amount={finalPrice} />
+        </p>
         {hasDiscount && (
           <>
-            <p className="text-base text-umber line-through">{formatPrice(product.price)}</p>
+            <p className="text-base text-umber line-through">
+              <Price amount={finalPrice} />
+            </p>
             <p className="font-mono-label text-xs uppercase tracking-wider text-brass">
               {Math.round(product.discountPercent)}% off
             </p>

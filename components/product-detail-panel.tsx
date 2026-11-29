@@ -3,16 +3,9 @@
 import { useCart } from '@/lib/cart-context';
 import type { ProductVariant } from '@/lib/types';
 import { getSelectionStock, groupVariants, isSelectionComplete, resolveVariantIds } from '@/lib/variant-helpers';
+import Price from './price';
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
-
-function formatPrice(amount: number) {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: 0,
-  }).format(amount);
-}
 
 function Dropdown({
   id,
@@ -199,7 +192,9 @@ export default function ProductDetailPanel({
   return (
     <div className="md:sticky md:top-28">
       <h1 className="font-display font-light text-3xl md:text-4xl text-espresso">{name}</h1>
-      <p className="mt-3 font-mono-label text-sm text-umber">{formatPrice(price)}</p>
+      <p className="mt-3 font-mono-label text-sm text-umber">
+        <Price amount={price} />
+      </p>
 
       <p className="mt-6 text-umber leading-relaxed max-w-md">{description}</p>
 

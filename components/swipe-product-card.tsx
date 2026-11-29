@@ -4,16 +4,9 @@ import type { ProductCardData } from '@/components/product-card';
 import Link from 'next/link';
 import { useRef, useState } from 'react';
 import BestSellerBadge from './best-seller-badge';
+import Price from './price';
 
 export type SwipeProductCardData = ProductCardData & { images: string[] };
-
-function formatPrice(amount: number) {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
-  }).format(amount);
-}
 
 function Chevron({ dir }: { dir: 'left' | 'right' }) {
   return (
@@ -100,7 +93,9 @@ export default function SwipeProductCard({ product }: { product: SwipeProductCar
 
       <Link href={href} className="mt-2.5 block">
         <h3 className="font-display text-espresso stitch-underline inline-block text-sm">{product.name}</h3>
-        <p className="mt-1 font-mono-label text-umber text-[11px]">{formatPrice(product.price)}</p>
+        <p className="mt-1 font-mono-label text-umber text-[11px]">
+          <Price amount={product.price} />
+        </p>
         {product.tag && <p className="mt-1 font-mono-label text-[10px] uppercase text-brass">{product.tag}</p>}
       </Link>
     </div>
