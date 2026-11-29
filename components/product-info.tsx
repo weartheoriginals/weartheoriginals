@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import BestSellerBadge from './best-seller-badge';
+import OptionPicker from './option-picker';
 import StarRating from './star-rating';
 
 function formatPrice(amount: number) {
@@ -130,32 +131,12 @@ export default function ProductInfo({
             <div key={attr}>
               <p className="text-sm text-espresso">{attr}</p>
 
-              <div className="relative mt-3">
-                <select
-                  value={selections[attr]}
-                  onChange={e => pick(attr, e.target.value)}
-                  aria-label={attr}
-                  className="w-full appearance-none border border-espresso/20 bg-ivory px-4 py-3.5 pr-11 text-base text-espresso transition-colors focus:border-brass focus:outline-none"
-                >
-                  {grouped[attr].map(v => (
-                    <option key={v.id} value={v.attribute_value}>
-                      {v.attribute_value}
-                    </option>
-                  ))}
-                </select>
-                <svg
-                  className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-espresso"
-                  width="12"
-                  height="8"
-                  viewBox="0 0 12 8"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  aria-hidden="true"
-                >
-                  <path d="M1 1.5l5 5 5-5" />
-                </svg>
-              </div>
+              <OptionPicker
+                label={attr}
+                options={grouped[attr]}
+                value={selections[attr]}
+                onChange={value => pick(attr, value)}
+              />
             </div>
           ))}
         </div>

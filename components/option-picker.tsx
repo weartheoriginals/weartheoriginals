@@ -67,7 +67,7 @@ export default function OptionPicker({
               }`}
             />
             <div
-              className={`absolute inset-0 flex flex-col bg-ivory transition-transform duration-300 ease-out md:right-auto md:w-[420px] ${
+              className={`absolute inset-0 flex flex-col bg-ivory transition-transform duration-300 ease-out md:right-auto md:w-105 ${
                 visible ? 'translate-x-0 translate-y-0' : 'translate-y-full md:translate-y-0 md:-translate-x-full'
               }`}
             >
