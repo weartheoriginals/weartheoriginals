@@ -1,5 +1,5 @@
 import CategoryHero from '@/components/category-hero';
-import ProductCard, { ProductCardData } from '@/components/product-card';
+import SwipeProductCard, { SwipeProductCardData } from '@/components/swipe-product-card';
 import { getAllCategories, getCategoryBySlug } from '@/lib/queries/categories';
 import { getProductsByCategorySlug } from '@/lib/queries/products';
 import type { ProductWithImages } from '@/lib/types';
@@ -10,15 +10,21 @@ export const dynamic = 'force-dynamic';
 
 const SORT_OPTIONS = ['Newest', 'Price: Low to High', 'Price: High to Low'];
 
-function toProductCardData(product: ProductWithImages): ProductCardData {
-  const primaryImage = product.images.find(img => img.is_primary) ?? product.images[0];
+const MAX_IMAGES = 5;
+
+function toProductCardData(product: ProductWithImages): SwipeProductCardData {
+  const sorted = [...product.images].sort(
+    (a, b) => Number(b.is_primary) - Number(a.is_primary) || (a.display_order ?? 0) - (b.display_order ?? 0),
+  );
+  const images = sorted.slice(0, MAX_IMAGES).map(img => getProductImageUrl(img.image_url));
   return {
     slug: product.slug,
     name: product.name,
     price: product.price,
     isBestSeller: product.is_best_seller,
     discountPercent: Number(product.discount_percent) || 0,
-    imageUrl: primaryImage ? getProductImageUrl(primaryImage.image_url) : PLACEHOLDER_IMAGE,
+    imageUrl: images[0] ?? PLACEHOLDER_IMAGE,
+    images,
   };
 }
 
@@ -73,7 +79,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-x-5 gap-y-10 md:gap-x-6 md:gap-y-12 py-12 md:py-16">
             {products.map(product => (
-              <ProductCard key={product.slug} product={product} variant="grid" size="compact" />
+              <SwipeProductCard key={product.slug} product={product} />
             ))}
           </div>
         )}
