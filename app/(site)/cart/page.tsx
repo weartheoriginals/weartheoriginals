@@ -1,18 +1,13 @@
 'use client';
 
+import { useCurrency } from '@/lib/currency-context';
+import Price from '@/components/price';
 import { useCart } from '@/lib/cart-context';
 import Link from 'next/link';
 
-function formatPrice(amount: number) {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
-  }).format(amount);
-}
-
 export default function CartPage() {
   const { items, subtotal, removeItem, updateQuantity } = useCart();
+  const { currency } = useCurrency();
 
   if (items.length === 0) {
     return (
@@ -50,10 +45,10 @@ export default function CartPage() {
                       {item.name}
                     </Link>
                     <p className="font-mono-label text-[13px] text-umber whitespace-nowrap">
-                      {formatPrice(item.price * item.quantity)}
+                      <Price amount={item.price * item.quantity} />
                       {item.originalPrice && item.originalPrice > item.price && (
                         <span className="ml-2 line-through opacity-60">
-                          {formatPrice(item.originalPrice * item.quantity)}
+                          <Price amount={item.originalPrice * item.quantity} />
                         </span>
                       )}
                     </p>
@@ -106,9 +101,16 @@ export default function CartPage() {
           <div className="border-t border-espresso/10 pt-6">
             <div className="flex items-center justify-between">
               <span className="font-mono-label text-[11px] uppercase text-umber">Subtotal</span>
-              <span className="font-mono-label text-sm text-espresso">{formatPrice(subtotal)}</span>
+              <span className="font-mono-label text-sm text-espresso">
+                <Price amount={subtotal} />
+              </span>
             </div>
             <p className="mt-2 text-xs text-umber/70">Shipping and taxes calculated at checkout.</p>
+            {currency !== 'USD' && (
+              <p className="mt-2 text-xs text-umber/70">
+                Prices in {currency} are estimates. Checkout totals are shown in USD.
+              </p>
+            )}
 
             <Link
               href="/checkout"
