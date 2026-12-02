@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
-import { useCart } from '@/lib/cart-context';
-import { getFinalPrice, type ProductSummary } from '@/lib/product-ui';
-import type { GroupedVariants, ProductVariant } from '@/lib/types';
-import { isSelectionComplete, resolveVariantIds } from '@/lib/variant-helpers';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useState } from 'react';
-import BestSellerBadge from './best-seller-badge';
-import OptionPicker from './option-picker';
-import Price from './price';
-import StarRating from './star-rating';
+import { useCart } from "@/lib/cart-context";
+import { getFinalPrice, type ProductSummary } from "@/lib/product-ui";
+import type { GroupedVariants, ProductVariant } from "@/lib/types";
+import { isSelectionComplete, resolveVariantIds } from "@/lib/variant-helpers";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import BestSellerBadge from "./best-seller-badge";
+import OptionPicker from "./option-picker";
+import Price from "./price";
+import StarRating from "./star-rating";
 
 export default function ProductInfo({
   product,
@@ -32,7 +32,7 @@ export default function ProductInfo({
   const { addItem } = useCart();
   const router = useRouter();
   const [added, setAdded] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
 
   const attrs = Object.keys(grouped);
   const outOfStock = !product.isInStock;
@@ -41,7 +41,7 @@ export default function ProductInfo({
 
   function pick(attr: string, value: string) {
     onSelect(attr, value);
-    setError('');
+    setError("");
   }
 
   function addToCart(): boolean {
@@ -56,16 +56,16 @@ export default function ProductInfo({
 
     if (attrs.length > 0) {
       if (!isSelectionComplete(grouped, selections)) {
-        setError('Please select an option for every attribute.');
+        setError("Please select an option for every attribute.");
         return false;
       }
       const variantIds = resolveVariantIds(variants, selections);
       if (!variantIds) {
-        setError('That combination is not available.');
+        setError("That combination is not available.");
         return false;
       }
       if (outOfStock) {
-        setError('This product is out of stock.');
+        setError("This product is out of stock.");
         return false;
       }
       addItem({ ...base, customizations: selections, variantIds });
@@ -82,7 +82,7 @@ export default function ProductInfo({
   }
 
   function handleBuyNow() {
-    if (addToCart()) router.push('/cart');
+    if (addToCart()) router.push("/cart");
   }
 
   const shipsText =
@@ -93,8 +93,12 @@ export default function ProductInfo({
   return (
     <div className="md:sticky md:top-28 self-start">
       {product.isBestSeller && <BestSellerBadge className="mb-4" />}
-      <p className="font-mono-label text-xs uppercase tracking-widest text-umber">{product.brand}</p>
-      <h1 className="mt-2 font-display font-light text-3xl md:text-4xl text-espresso">{product.name}</h1>
+      <p className="font-mono-label text-xs uppercase tracking-widest text-umber">
+        {product.brand}
+      </p>
+      <h1 className="mt-2 font-display font-light text-3xl md:text-4xl text-espresso">
+        {product.name}
+      </h1>
 
       <div className="mt-6 flex items-baseline gap-3">
         <p className="font-display text-2xl text-espresso">
@@ -103,7 +107,7 @@ export default function ProductInfo({
         {hasDiscount && (
           <>
             <p className="text-base text-umber line-through">
-              <Price amount={finalPrice} />
+              <Price amount={product.price} />
             </p>
             <p className="font-mono-label text-xs uppercase tracking-wider text-brass">
               {Math.round(product.discountPercent)}% off
@@ -125,10 +129,10 @@ export default function ProductInfo({
       {attrs.length > 0 && (
         <div
           className={`mt-6 grid gap-3 border-t border-espresso/10 pt-6 ${
-            attrs.length === 1 ? 'grid-cols-1' : 'grid-cols-2'
+            attrs.length === 1 ? "grid-cols-1" : "grid-cols-2"
           }`}
         >
-          {attrs.map(attr => (
+          {attrs.map((attr) => (
             <div key={attr}>
               {/* <div className="flex items-baseline justify-between">
                 <p className="text-sm text-umber">{attr}</p>
@@ -139,7 +143,7 @@ export default function ProductInfo({
                 label={attr}
                 options={grouped[attr]}
                 value={selections[attr]}
-                onChange={value => pick(attr, value)}
+                onChange={(value) => pick(attr, value)}
               />
             </div>
           ))}
@@ -154,7 +158,7 @@ export default function ProductInfo({
         disabled={outOfStock}
         className="mt-8 w-full bg-espresso text-ivory font-mono-label text-[12px] uppercase py-4 hover:bg-umber transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
       >
-        {outOfStock ? 'Out of Stock' : added ? 'Added to Bag' : 'Add to Bag'}
+        {outOfStock ? "Out of Stock" : added ? "Added to Bag" : "Add to Bag"}
       </button>
 
       <button
@@ -168,8 +172,12 @@ export default function ProductInfo({
 
       <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-espresso/10 pt-6">
         <div>
-          <p className="text-sm text-espresso">{product.freeDelivery ? 'Free Shipping' : 'Shipping'}</p>
-          <p className="text-xs text-umber">{product.freeDelivery ? 'On this item' : 'Calculated at checkout'}</p>
+          <p className="text-sm text-espresso">
+            {product.freeDelivery ? "Free Shipping" : "Shipping"}
+          </p>
+          <p className="text-xs text-umber">
+            {product.freeDelivery ? "On this item" : "Calculated at checkout"}
+          </p>
         </div>
         <div>
           <p className="text-sm text-espresso">Secure Payment</p>
@@ -182,8 +190,8 @@ export default function ProductInfo({
       </div>
 
       <p className="mt-5 text-xs text-umber">
-        {outOfStock ? 'Out of stock' : 'In stock'}
-        {shipsText && !outOfStock ? ` · ${shipsText}` : ''}
+        {outOfStock ? "Out of stock" : "In stock"}
+        {shipsText && !outOfStock ? ` · ${shipsText}` : ""}
       </p>
 
       <div className="mt-6 border-t border-espresso/10 pt-6">
