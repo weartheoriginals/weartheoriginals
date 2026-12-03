@@ -1,4 +1,4 @@
-import type { PaymentCurrency } from '@/lib/payment-config';
+import type { PaymentCurrency } from "@/lib/payment-config";
 
 export interface Category {
   id: string;
@@ -6,6 +6,7 @@ export interface Category {
   slug: string;
   parent_id: string | null;
   image_url: string | null;
+  tile_image_url: string | null;
   display_order: number;
   created_at: string;
   hero_copy: string | null;
@@ -13,7 +14,7 @@ export interface Category {
 }
 
 export interface CategoryWithParent extends Category {
-  parent: Pick<Category, 'id' | 'name' | 'slug'> | null;
+  parent: Pick<Category, "id" | "name" | "slug"> | null;
 }
 
 export interface Product {
@@ -133,14 +134,14 @@ export interface TrackOrderInput {
 }
 
 export type OrderStatus =
-  | 'awaiting_payment'
-  | 'payment_review'
-  | 'confirmed'
-  | 'processing'
-  | 'dispatched'
-  | 'in_transit'
-  | 'delivered'
-  | 'cancelled';
+  | "awaiting_payment"
+  | "payment_review"
+  | "confirmed"
+  | "processing"
+  | "dispatched"
+  | "in_transit"
+  | "delivered"
+  | "cancelled";
 
 export interface ShippingAddress {
   line1: string;
@@ -182,4 +183,6 @@ export interface CreateOrderItemInput {
   variant_ids: string[];
 }
 
-export type ApiResponse<T> = { success: true; data: T } | { success: false; error: string };
+export type ApiResponse<T> =
+  | { success: true; data: T }
+  | { success: false; error: string };
