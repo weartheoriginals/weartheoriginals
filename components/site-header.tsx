@@ -98,8 +98,8 @@ export default function SiteHeader({ categories }: { categories: NavCategory[] }
               <Image
                 src="/logo.png"
                 alt="Wear The Originals"
-                width={1372}
-                height={345}
+                width={480}
+                height={121}
                 className={`w-auto transition-[height,filter] duration-300 ease-in-out ${
                   scrolled ? "h-5 md:h-7" : "h-6 md:h-8"
                 } ${transparent ? "brightness-0 invert" : ""}`}
