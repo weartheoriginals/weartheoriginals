@@ -47,14 +47,14 @@ export default function SiteHeader({ categories }: { categories: NavCategory[] }
 
   return (
     <>
-      {!isHome && <div className="h-24.25" />}
+      {!isHome && <div className="h-20.25 md:h-24.25" />}
       <header
         className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${headerClass}`}
       >
         <div className="mx-auto max-w-350 px-6 md:px-10">
           <div
             className={`grid grid-cols-[1fr_auto_1fr] items-center transition-[height] duration-300 ease-in-out ${
-              scrolled ? "h-20 md:h-18" : "h-24"
+              scrolled ? "h-16" : "h-20 md:h-24"
             }`}
           >
             {/* Left: hamburger (mobile) / categories (desktop) */}
@@ -114,11 +114,11 @@ export default function SiteHeader({ categories }: { categories: NavCategory[] }
               <Image
                 src="/logo.png"
                 alt="Wear The Originals"
-                width={552}
-                height={198}
+                width={1372}
+                height={345}
                 className={`w-auto transition-[height,filter] duration-300 ease-in-out ${
-                  scrolled ? "h-16 md:h-16" : "h-20 md:h-24"
-                } origin-center scale-150 ${transparent ? "brightness-0 invert" : ""}`}
+                  scrolled ? "h-6 md:h-8" : "h-7 md:h-10"
+                } ${transparent ? "brightness-0 invert" : ""}`}
                 priority
               />
             </Link>
