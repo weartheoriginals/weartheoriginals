@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import CurrencyPicker from "./currency-picker";
 
 type NavCategory = { name: string; slug: string };
 
@@ -126,7 +125,6 @@ export default function SiteHeader({ categories }: { categories: NavCategory[] }
             {/* Right: cart */}
             {/* Right: currency + cart */}
             <div className="flex items-center justify-end gap-4 md:gap-6">
-              <CurrencyPicker triggerClassName="font-mono-label text-[12px] uppercase" />
               <Link
                 href="/cart"
                 aria-label={`View cart (${itemCount})`}
@@ -212,7 +210,6 @@ export default function SiteHeader({ categories }: { categories: NavCategory[] }
           >
             Custom
           </Link>
-          <CurrencyPicker triggerClassName="font-mono-label text-sm uppercase text-ivory/80" />
         </nav>
       </div>
     </>

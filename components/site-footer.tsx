@@ -1,5 +1,6 @@
 import { getSupabasePublic } from "@/lib/supabase";
 import Link from "next/link";
+import CurrencyPicker from "@/components/currency-picker";
 
 const STATIC_COLUMNS = [
   {
@@ -168,9 +169,12 @@ export default async function SiteFooter() {
         <hr className="stitch-divider-dark my-10" />
 
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <p className="text-xs text-ivory/40">
-            © {new Date().getFullYear()} Wear The Originals. All rights reserved.
-          </p>
+          <div className="flex items-center gap-6">
+            <p className="text-xs text-ivory/40">
+              © {new Date().getFullYear()} Wear The Originals. All rights reserved.
+            </p>
+            <CurrencyPicker triggerClassName="font-mono-label text-[11px] uppercase text-ivory/60 hover:text-brass transition-colors" />
+          </div>
 
           <div className="flex gap-6">
             <Link
