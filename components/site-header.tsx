@@ -12,6 +12,7 @@ export default function SiteHeader({ categories }: { categories: NavCategory[] }
   const { itemCount } = useCart();
   const pathname = usePathname();
   const isHome = pathname === "/";
+  const hasHero = isHome || pathname.startsWith("/c/");
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -40,7 +41,7 @@ export default function SiteHeader({ categories }: { categories: NavCategory[] }
     return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen]);
 
-  const transparent = isHome && !scrolled;
+  const transparent = hasHero && !scrolled;
 
   const headerClass = transparent
     ? "bg-transparent border-b border-transparent text-ivory"
@@ -51,7 +52,7 @@ export default function SiteHeader({ categories }: { categories: NavCategory[] }
 
   return (
     <>
-      {!isHome && <div className="h-20.25 md:h-24.25" />}
+      {!hasHero && <div className="h-20.25 md:h-24.25" />}
       <header
         className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${headerClass}`}
       >
