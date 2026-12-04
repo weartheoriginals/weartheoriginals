@@ -31,15 +31,20 @@ export default function SiteHeader({ categories }: { categories: NavCategory[] }
     return () => window.removeEventListener("scroll", onScroll, { capture: true });
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
   const transparent = isHome && !scrolled;
 
   const headerClass = transparent
     ? "bg-transparent border-b border-transparent text-ivory"
     : "bg-ivory/90 backdrop-blur-sm border-b border-espresso/10 text-espresso";
-
-  const linkBase =
-    "font-mono-label whitespace-nowrap text-[12px] 2xl:text-[13px] uppercase underline-offset-8 decoration-1 hover:underline transition-colors";
-  const linkColor = transparent ? "text-ivory" : "text-umber hover:text-espresso";
 
   const isActive = (href: string) =>
     pathname === href || pathname.startsWith(href + "/");
@@ -63,7 +68,7 @@ export default function SiteHeader({ categories }: { categories: NavCategory[] }
                 aria-label={menuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={menuOpen}
                 onClick={() => setMenuOpen((v) => !v)}
-                className="xl:hidden relative z-50 w-6 h-5 flex flex-col justify-between"
+                className="relative z-50 w-6 h-5 flex flex-col justify-between"
               >
                 <span
                   className={`block h-[0.5px] w-full bg-current transition-transform duration-300 ${
@@ -81,27 +86,6 @@ export default function SiteHeader({ categories }: { categories: NavCategory[] }
                   }`}
                 />
               </button>
-
-              <nav className="hidden xl:flex items-center gap-5 2xl:gap-7">
-                {categories.map((category) => {
-                  const href = `/c/${category.slug}`;
-                  return (
-                    <Link
-                      key={category.slug}
-                      href={href}
-                      className={`${linkBase} ${linkColor} ${isActive(href) ? "underline" : ""}`}
-                    >
-                      {category.name}
-                    </Link>
-                  );
-                })}
-                <Link
-                  href="/custom"
-                  className={`${linkBase} ${linkColor} ${isActive("/custom") ? "underline" : ""}`}
-                >
-                  Custom
-                </Link>
-              </nav>
             </div>
 
             {/* Center: logo */}
@@ -123,7 +107,6 @@ export default function SiteHeader({ categories }: { categories: NavCategory[] }
             </Link>
 
             {/* Right: cart */}
-            {/* Right: currency + cart */}
             <div className="flex items-center justify-end gap-4 md:gap-6">
               <Link
                 href="/cart"
@@ -160,6 +143,94 @@ export default function SiteHeader({ categories }: { categories: NavCategory[] }
           </div>
         </div>
       </header>
+
+      {/* Desktop side panel */}
+      <div
+        aria-hidden={!menuOpen}
+        className={`hidden xl:block fixed inset-0 z-50 ${
+          menuOpen ? "pointer-events-auto" : "pointer-events-none"
+        }`}
+      >
+        <div
+          onClick={() => setMenuOpen(false)}
+          className={`absolute inset-0 bg-espresso/30 backdrop-blur-md transition-opacity duration-500 ${
+            menuOpen ? "opacity-100" : "opacity-0"
+          }`}
+        />
+        <aside
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+          className={`absolute inset-y-0 left-0 flex w-105 flex-col bg-ivory transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            menuOpen ? "translate-x-0" : "-translate-x-full"
+          }`}
+        >
+          <div className="flex items-center justify-between px-8 py-6">
+            <p className="font-mono-label text-[12px] uppercase tracking-widest text-espresso">
+              Menu
+            </p>
+            <button
+              type="button"
+              onClick={() => setMenuOpen(false)}
+              aria-label="Close menu"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-black text-white transition-opacity hover:opacity-80"
+            >
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 12 12"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                aria-hidden="true"
+              >
+                <path d="M1 1l10 10M11 1L1 11" strokeLinecap="round" />
+              </svg>
+            </button>
+          </div>
+
+          <nav className="flex flex-col gap-6 px-8 pt-10">
+            {categories.map((category, i) => {
+              const href = `/c/${category.slug}`;
+              return (
+                <Link
+                  key={category.slug}
+                  href={href}
+                  onClick={() => setMenuOpen(false)}
+                  className={`font-display text-3xl text-espresso transition-all duration-500 hover:text-brass ${
+                    isActive(href) ? "underline underline-offset-8 decoration-1" : ""
+                  }`}
+                  style={{
+                    transitionDelay: menuOpen ? `${200 + i * 60}ms` : "0ms",
+                    opacity: menuOpen ? 1 : 0,
+                    transform: menuOpen ? "translateX(0)" : "translateX(-12px)",
+                  }}
+                >
+                  {category.name}
+                </Link>
+              );
+            })}
+            <Link
+              href="/custom"
+              onClick={() => setMenuOpen(false)}
+              className={`font-display text-3xl text-espresso transition-all duration-500 hover:text-brass ${
+                isActive("/custom")
+                  ? "underline underline-offset-8 decoration-1"
+                  : ""
+              }`}
+              style={{
+                transitionDelay: menuOpen
+                  ? `${200 + categories.length * 60}ms`
+                  : "0ms",
+                opacity: menuOpen ? 1 : 0,
+                transform: menuOpen ? "translateX(0)" : "translateX(-12px)",
+              }}
+            >
+              Custom
+            </Link>
+          </nav>
+        </aside>
+      </div>
 
       {/* Full-screen circle-reveal overlay */}
       <div
