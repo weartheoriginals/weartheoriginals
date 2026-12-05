@@ -10,7 +10,7 @@ export default function CategoryHero({
   imageAlt: string;
 }) {
   return (
-    <section className="relative h-svh min-h-120 w-full overflow-hidden bg-umber/10">
+    <section className="relative h-[60svh] w-full overflow-hidden bg-umber/10 md:h-svh md:min-h-120">
       <img
         src={imageUrl}
         alt={imageAlt}
