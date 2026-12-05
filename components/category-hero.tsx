@@ -20,11 +20,11 @@ export default function CategoryHero({
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-espresso/60 to-transparent" />
 
       <div className="absolute inset-x-0 bottom-0 px-6 pb-8 text-ivory md:px-10 md:pb-10">
-        <h1 className="font-display text-2xl font-light uppercase leading-tight md:text-3xl">
+        <h1 className="font-display text-lg font-light uppercase leading-tight md:text-xl">
           {title}
         </h1>
         {copy && (
-          <p className="mt-2 max-w-md text-sm leading-relaxed text-ivory/85">
+          <p className="mt-1.5 max-w-sm text-xs leading-relaxed text-ivory/80 md:text-[13px]">
             {copy}
           </p>
         )}
