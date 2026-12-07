@@ -18,11 +18,12 @@ export default function SiteHeader({ categories }: { categories: NavCategory[] }
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeParent, setActiveParent] = useState<NavCategory | null>(null);
+  const [subOpen, setSubOpen] = useState(false);
 
   // Go back to the main list after the menu has finished closing
   useEffect(() => {
     if (menuOpen) return;
-    const t = setTimeout(() => setActiveParent(null), 600);
+    const t = setTimeout(() => setSubOpen(false), 800);
     return () => clearTimeout(t);
   }, [menuOpen]);
 
@@ -152,7 +153,7 @@ export default function SiteHeader({ categories }: { categories: NavCategory[] }
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className={`absolute inset-y-0 left-0 flex w-105 flex-col bg-ivory transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`absolute inset-y-0 left-0 flex w-105 flex-col overflow-hidden bg-ivory will-change-transform transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
             menuOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
         >
@@ -177,104 +178,104 @@ export default function SiteHeader({ categories }: { categories: NavCategory[] }
             </button>
           </div>
 
-          <nav className="flex flex-col gap-6 px-8 pt-10">
-            {activeParent ? (
-              <div className="flex flex-col items-start gap-5">
-                <button
-                  type="button"
-                  onClick={() => setActiveParent(null)}
-                  className="mb-3 flex items-center gap-1 text-sm text-umber transition-colors hover:text-espresso"
-                >
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
+          <nav className="grid px-8 pt-10">
+            {/* Main list */}
+            <div
+              inert={subOpen}
+              className={`col-start-1 row-start-1 flex flex-col gap-6 transition-opacity ${
+                subOpen ? 'opacity-0 duration-200' : 'opacity-100 delay-200 duration-300'
+              }`}
+            >
+              {categories.map(category => {
+                const href = `/c/${category.slug}`;
+                const itemClass = `text-left font-display text-3xl text-espresso transition-colors hover:text-brass ${
+                  isActive(href) ? 'underline underline-offset-8 decoration-1' : ''
+                }`;
+                return category.children.length > 0 ? (
+                  <button
+                    key={category.slug}
+                    type="button"
+                    onClick={() => {
+                      setActiveParent(category);
+                      setSubOpen(true);
+                    }}
+                    className={itemClass}
                   >
-                    <path d="M15 5l-7 7 7 7" />
-                  </svg>
-                  Back
-                </button>
+                    {category.name}
+                  </button>
+                ) : (
+                  <Link key={category.slug} href={href} onClick={() => setMenuOpen(false)} className={itemClass}>
+                    {category.name}
+                  </Link>
+                );
+              })}
+              <Link
+                href="/custom"
+                onClick={() => setMenuOpen(false)}
+                className={`font-display text-3xl text-espresso transition-colors hover:text-brass ${
+                  isActive('/custom') ? 'underline underline-offset-8 decoration-1' : ''
+                }`}
+              >
+                Custom
+              </Link>
+            </div>
 
-                <Link
-                  href={`/c/${activeParent.slug}`}
-                  onClick={() => setMenuOpen(false)}
-                  className="font-display text-3xl text-espresso transition-colors hover:text-brass"
-                >
-                  {activeParent.name}
-                </Link>
+            {/* Sub-categories */}
+            <div
+              inert={!subOpen}
+              className={`col-start-1 row-start-1 flex flex-col items-start gap-5 transition-opacity ${
+                subOpen ? 'opacity-100 delay-200 duration-300' : 'opacity-0 duration-200'
+              }`}
+            >
+              {activeParent && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setSubOpen(false)}
+                    className="mb-3 flex items-center gap-2 text-sm text-umber transition-colors hover:text-espresso"
+                  >
+                    <svg
+                      width="8"
+                      height="14"
+                      viewBox="0 0 8 14"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M7 1L1 7l6 6" />
+                    </svg>
+                    Back
+                  </button>
 
-                {activeParent.children.map(child => {
-                  const href = `/c/${child.slug}`;
-                  return (
-                    <Link
-                      key={child.slug}
-                      href={href}
-                      onClick={() => setMenuOpen(false)}
-                      className={`font-display text-xl transition-colors hover:text-brass ${
-                        isActive(href) ? 'text-brass' : 'text-espresso/70'
-                      }`}
-                    >
-                      {child.name}
-                    </Link>
-                  );
-                })}
-              </div>
-            ) : (
-              <>
-                {categories.map((category, i) => {
-                  const href = `/c/${category.slug}`;
-                  const itemClass = `text-left font-display text-3xl text-espresso transition-all duration-500 hover:text-brass ${
-                    isActive(href) ? 'underline underline-offset-8 decoration-1' : ''
-                  }`;
-                  const itemStyle = {
-                    transitionDelay: menuOpen ? `${200 + i * 60}ms` : '0ms',
-                    opacity: menuOpen ? 1 : 0,
-                    transform: menuOpen ? 'translateX(0)' : 'translateX(-12px)',
-                  };
-                  return category.children.length > 0 ? (
-                    <button
-                      key={category.slug}
-                      type="button"
-                      onClick={() => setActiveParent(category)}
-                      className={itemClass}
-                      style={itemStyle}
-                    >
-                      {category.name}
-                    </button>
-                  ) : (
-                    <Link
-                      key={category.slug}
-                      href={href}
-                      onClick={() => setMenuOpen(false)}
-                      className={itemClass}
-                      style={itemStyle}
-                    >
-                      {category.name}
-                    </Link>
-                  );
-                })}
-                <Link
-                  href="/custom"
-                  onClick={() => setMenuOpen(false)}
-                  className={`font-display text-3xl text-espresso transition-all duration-500 hover:text-brass ${
-                    isActive('/custom') ? 'underline underline-offset-8 decoration-1' : ''
-                  }`}
-                  style={{
-                    transitionDelay: menuOpen ? `${200 + categories.length * 60}ms` : '0ms',
-                    opacity: menuOpen ? 1 : 0,
-                    transform: menuOpen ? 'translateX(0)' : 'translateX(-12px)',
-                  }}
-                >
-                  Custom
-                </Link>
-              </>
-            )}
+                  <Link
+                    href={`/c/${activeParent.slug}`}
+                    onClick={() => setMenuOpen(false)}
+                    className="font-display text-3xl text-espresso transition-colors hover:text-brass"
+                  >
+                    {activeParent.name}
+                  </Link>
+
+                  {activeParent.children.map(child => {
+                    const href = `/c/${child.slug}`;
+                    return (
+                      <Link
+                        key={child.slug}
+                        href={href}
+                        onClick={() => setMenuOpen(false)}
+                        className={`font-display text-xl transition-colors hover:text-brass ${
+                          isActive(href) ? 'text-brass' : 'text-espresso/70'
+                        }`}
+                      >
+                        {child.name}
+                      </Link>
+                    );
+                  })}
+                </>
+              )}
+            </div>
           </nav>
         </aside>
       </div>
@@ -297,92 +298,109 @@ export default function SiteHeader({ categories }: { categories: NavCategory[] }
           ×
         </button>
 
-        <nav className="flex h-full flex-col items-center justify-center gap-8">
-          {activeParent ? (
-            <div className="flex flex-col items-center gap-5">
-              <button
-                type="button"
-                onClick={() => setActiveParent(null)}
-                className="mb-3 flex items-center gap-1 text-sm text-ivory/70"
-              >
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
+        <nav className="grid h-full place-items-center">
+          {/* Main list */}
+          <div
+            inert={subOpen}
+            className={`col-start-1 row-start-1 flex flex-col items-center gap-8 transition-opacity ${
+              subOpen ? 'opacity-0 duration-200' : 'opacity-100 delay-200 duration-300'
+            }`}
+          >
+            {categories.map((category, i) => {
+              const style = {
+                transitionDelay: menuOpen ? `${150 + i * 80}ms` : '0ms',
+                opacity: menuOpen ? 1 : 0,
+              };
+              return category.children.length > 0 ? (
+                <button
+                  key={category.slug}
+                  type="button"
+                  onClick={() => {
+                    setActiveParent(category);
+                    setSubOpen(true);
+                  }}
+                  className="font-display text-3xl text-ivory transition-opacity duration-500"
+                  style={style}
                 >
-                  <path d="M15 5l-7 7 7 7" />
-                </svg>
-                Back
-              </button>
-
-              <Link
-                href={`/c/${activeParent.slug}`}
-                onClick={() => setMenuOpen(false)}
-                className="font-display text-3xl text-ivory"
-              >
-                {activeParent.name}
-              </Link>
-
-              {activeParent.children.map(child => (
+                  {category.name}
+                </button>
+              ) : (
                 <Link
-                  key={child.slug}
-                  href={`/c/${child.slug}`}
+                  key={category.slug}
+                  href={`/c/${category.slug}`}
                   onClick={() => setMenuOpen(false)}
-                  className="font-display text-xl text-ivory/80"
+                  className="font-display text-3xl text-ivory transition-opacity duration-500"
+                  style={style}
                 >
-                  {child.name}
+                  {category.name}
                 </Link>
-              ))}
-            </div>
-          ) : (
-            <>
-              {categories.map((category, i) => {
-                const style = {
-                  transitionDelay: menuOpen ? `${150 + i * 80}ms` : '0ms',
-                  opacity: menuOpen ? 1 : 0,
-                };
-                return category.children.length > 0 ? (
-                  <button
-                    key={category.slug}
-                    type="button"
-                    onClick={() => setActiveParent(category)}
-                    className="font-display text-3xl text-ivory transition-opacity duration-500"
-                    style={style}
-                  >
-                    {category.name}
-                  </button>
-                ) : (
-                  <Link
-                    key={category.slug}
-                    href={`/c/${category.slug}`}
-                    onClick={() => setMenuOpen(false)}
-                    className="font-display text-3xl text-ivory transition-opacity duration-500"
-                    style={style}
-                  >
-                    {category.name}
-                  </Link>
-                );
-              })}
+              );
+            })}
 
-              <Link
-                href="/custom"
-                onClick={() => setMenuOpen(false)}
-                className="font-display text-3xl text-ivory transition-opacity duration-500"
-                style={{
-                  transitionDelay: menuOpen ? `${150 + categories.length * 80}ms` : '0ms',
-                  opacity: menuOpen ? 1 : 0,
-                }}
-              >
-                Custom
-              </Link>
-            </>
-          )}
+            <Link
+              href="/custom"
+              onClick={() => setMenuOpen(false)}
+              className="font-display text-3xl text-ivory transition-opacity duration-500"
+              style={{
+                transitionDelay: menuOpen ? `${150 + categories.length * 80}ms` : '0ms',
+                opacity: menuOpen ? 1 : 0,
+              }}
+            >
+              Custom
+            </Link>
+          </div>
+
+          {/* Sub-categories */}
+          <div
+            inert={!subOpen}
+            className={`col-start-1 row-start-1 flex flex-col items-center gap-5 transition-opacity ${
+              subOpen ? 'opacity-100 delay-200 duration-300' : 'opacity-0 duration-200'
+            }`}
+          >
+            {activeParent && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setSubOpen(false)}
+                  className="mb-3 flex items-center gap-2 text-sm text-ivory/70"
+                >
+                  <svg
+                    width="8"
+                    height="14"
+                    viewBox="0 0 8 14"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 1L1 7l6 6" />
+                  </svg>
+                  Back
+                </button>
+
+                <Link
+                  href={`/c/${activeParent.slug}`}
+                  onClick={() => setMenuOpen(false)}
+                  className="font-display text-3xl text-ivory"
+                >
+                  {activeParent.name}
+                </Link>
+
+                {activeParent.children.map(child => (
+                  <Link
+                    key={child.slug}
+                    href={`/c/${child.slug}`}
+                    onClick={() => setMenuOpen(false)}
+                    className="font-display text-xl text-ivory/80"
+                  >
+                    {child.name}
+                  </Link>
+                ))}
+              </>
+            )}
+          </div>
         </nav>
       </div>
     </>
