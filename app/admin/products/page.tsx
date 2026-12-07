@@ -616,11 +616,14 @@ export default function AdminProductsPage() {
                         className="w-full border border-(--hairline) bg-ivory px-3 py-2.5 text-sm text-espresso focus:outline-none focus:border-saddle"
                       >
                         <option value="">Select a category</option>
-                        {categories.map(c => (
-                          <option key={c.id} value={c.id}>
-                            {c.name}
-                          </option>
-                        ))}
+                        {categories.map(c => {
+                          const parentName = categories.find(p => p.id === c.parent_id)?.name;
+                          return (
+                            <option key={c.id} value={c.id}>
+                              {parentName ? `${parentName} / ${c.name}` : c.name}
+                            </option>
+                          );
+                        })}
                       </select>
                     </div>
                   </div>
