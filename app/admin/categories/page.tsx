@@ -281,7 +281,7 @@ export default function AdminCategoriesPage() {
                 )}
               </div>
               <p className="text-sm text-espresso truncate">{cat.name}</p>
-              <p className="text-sm text-umber truncate">{cat.parent?.name ?? '—'}</p>
+              {categories.find(p => p.id === cat.parent_id)?.name ?? '—'}
               <p className="text-xs text-umber font-mono-label truncate">{cat.slug}</p>
               <div className="flex gap-2">
                 <button
