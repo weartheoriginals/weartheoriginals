@@ -157,7 +157,6 @@ export default function SiteHeader({ categories }: { categories: NavCategory[] }
           }`}
         >
           <div className="flex items-center justify-between px-8 py-6">
-            <p className="font-mono-label text-[12px] uppercase tracking-widest text-espresso">Menu</p>
             <button
               type="button"
               onClick={() => setMenuOpen(false)}
@@ -180,15 +179,15 @@ export default function SiteHeader({ categories }: { categories: NavCategory[] }
 
           <nav className="flex flex-col gap-6 px-8 pt-10">
             {activeParent ? (
-              <div>
+              <div className="flex flex-col items-start gap-5">
                 <button
                   type="button"
                   onClick={() => setActiveParent(null)}
-                  className="font-mono-label mb-8 flex items-center gap-2 text-[11px] uppercase tracking-widest text-umber transition-colors hover:text-espresso"
+                  className="mb-3 flex items-center gap-1 text-sm text-umber transition-colors hover:text-espresso"
                 >
                   <svg
-                    width="14"
-                    height="14"
+                    width="16"
+                    height="16"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -199,50 +198,32 @@ export default function SiteHeader({ categories }: { categories: NavCategory[] }
                   >
                     <path d="M15 5l-7 7 7 7" />
                   </svg>
-                  Menu
+                  Back
                 </button>
-
-                <h2 className="font-display text-3xl text-espresso">{activeParent.name}</h2>
 
                 <Link
                   href={`/c/${activeParent.slug}`}
                   onClick={() => setMenuOpen(false)}
-                  className="font-mono-label mt-5 inline-block border border-espresso/40 px-5 py-2.5 text-[11px] uppercase tracking-widest text-espresso transition-colors hover:bg-espresso/5"
+                  className="font-display text-3xl text-espresso transition-colors hover:text-brass"
                 >
-                  View all {activeParent.name}
+                  {activeParent.name}
                 </Link>
 
-                <ul className="mt-8 border-t border-espresso/10">
-                  {activeParent.children.map(child => {
-                    const href = `/c/${child.slug}`;
-                    return (
-                      <li key={child.slug} className="border-b border-espresso/10">
-                        <Link
-                          href={href}
-                          onClick={() => setMenuOpen(false)}
-                          className={`flex items-center justify-between py-4 font-display text-xl text-espresso transition-colors hover:text-brass ${
-                            isActive(href) ? 'text-brass' : ''
-                          }`}
-                        >
-                          {child.name}
-                          <svg
-                            width="14"
-                            height="14"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.5"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="M9 5l7 7-7 7" />
-                          </svg>
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
+                {activeParent.children.map(child => {
+                  const href = `/c/${child.slug}`;
+                  return (
+                    <Link
+                      key={child.slug}
+                      href={href}
+                      onClick={() => setMenuOpen(false)}
+                      className={`font-display text-xl transition-colors hover:text-brass ${
+                        isActive(href) ? 'text-brass' : 'text-espresso/70'
+                      }`}
+                    >
+                      {child.name}
+                    </Link>
+                  );
+                })}
               </div>
             ) : (
               <>
@@ -318,15 +299,15 @@ export default function SiteHeader({ categories }: { categories: NavCategory[] }
 
         <nav className="flex h-full flex-col items-center justify-center gap-8">
           {activeParent ? (
-            <div className="flex w-full max-w-xs flex-col items-center px-2">
+            <div className="flex flex-col items-center gap-5">
               <button
                 type="button"
                 onClick={() => setActiveParent(null)}
-                className="font-mono-label mb-10 flex items-center gap-2 text-[11px] uppercase tracking-widest text-ivory/70"
+                className="mb-3 flex items-center gap-1 text-sm text-ivory/70"
               >
                 <svg
-                  width="14"
-                  height="14"
+                  width="16"
+                  height="16"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -337,32 +318,27 @@ export default function SiteHeader({ categories }: { categories: NavCategory[] }
                 >
                   <path d="M15 5l-7 7 7 7" />
                 </svg>
-                Menu
+                Back
               </button>
-
-              <h2 className="font-display text-3xl text-ivory">{activeParent.name}</h2>
 
               <Link
                 href={`/c/${activeParent.slug}`}
                 onClick={() => setMenuOpen(false)}
-                className="font-mono-label mt-5 border border-ivory/40 px-5 py-2.5 text-[11px] uppercase tracking-widest text-ivory"
+                className="font-display text-3xl text-ivory"
               >
-                View all {activeParent.name}
+                {activeParent.name}
               </Link>
 
-              <ul className="mt-10 w-full">
-                {activeParent.children.map(child => (
-                  <li key={child.slug} className="border-t border-ivory/15 last:border-b">
-                    <Link
-                      href={`/c/${child.slug}`}
-                      onClick={() => setMenuOpen(false)}
-                      className="block py-4 text-center font-display text-xl text-ivory/90"
-                    >
-                      {child.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              {activeParent.children.map(child => (
+                <Link
+                  key={child.slug}
+                  href={`/c/${child.slug}`}
+                  onClick={() => setMenuOpen(false)}
+                  className="font-display text-xl text-ivory/80"
+                >
+                  {child.name}
+                </Link>
+              ))}
             </div>
           ) : (
             <>
