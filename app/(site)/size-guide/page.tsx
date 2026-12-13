@@ -4,7 +4,7 @@ export const metadata = { title: 'Size Guide | Wear The Originals' };
 
 export default function SizeGuidePage() {
   return (
-    <ContentPage title="Jacket Size Guide">
+    <ContentPage title="Size Guides">
       <ContentSection heading="Find Your OGNLS Fit">
         <p>Choosing the right size is important, especially when purchasing a leather jacket online.</p>
         <p>
@@ -115,6 +115,63 @@ export default function SizeGuidePage() {
           <li>Choose the smaller size for a more fitted look.</li>
           <li>Choose the larger size if you prefer a relaxed fit or plan to wear layers underneath.</li>
         </ul>
+      </ContentSection>
+
+      <ContentSection heading="Men's Boots & Shoes Size Guide">
+        <ContentTable
+          headers={['US Men', 'UK', 'EU', 'Foot Length (cm)']}
+          rows={[
+            ['6', '5.5', '39', '24.0'],
+            ['6.5', '6', '39', '24.4'],
+            ['7', '6.5', '40', '25.0'],
+            ['7.5', '7', '40–41', '25.4'],
+            ['8', '7.5', '41', '25.8'],
+            ['8.5', '8', '41–42', '26.2'],
+            ['9', '8.5', '42', '26.7'],
+            ['9.5', '9', '42–43', '27.1'],
+            ['10', '9.5', '43', '27.5'],
+            ['10.5', '10', '43–44', '27.9'],
+            ['11', '10.5', '44', '28.3'],
+            ['11.5', '11', '44–45', '28.8'],
+            ['12', '11.5', '45', '29.2'],
+            ['13', '12.5', '46', '30.2'],
+          ]}
+        />
+      </ContentSection>
+
+      <ContentSection heading="Women's Boots & Shoes Size Guide">
+        <ContentTable
+          headers={['US Women', 'UK', 'EU', 'Foot Length (cm)']}
+          rows={[
+            ['5', '3', '35–36', '22.0'],
+            ['5.5', '3.5', '36', '22.5'],
+            ['6', '4', '36–37', '22.9'],
+            ['6.5', '4.5', '37', '23.3'],
+            ['7', '5', '37–38', '23.7'],
+            ['7.5', '5.5', '38', '24.1'],
+            ['8', '6', '38–39', '24.6'],
+            ['8.5', '6.5', '39', '25.0'],
+            ['9', '7', '39–40', '25.4'],
+            ['9.5', '7.5', '40', '25.9'],
+            ['10', '8', '40–41', '26.2'],
+            ['10.5', '8.5', '41', '26.7'],
+            ['11', '9', '41–42', '27.1'],
+          ]}
+        />
+      </ContentSection>
+
+      <ContentSection heading="How to Measure Your Foot">
+        <ol className="list-decimal list-inside space-y-1">
+          <li>Place a sheet of paper on a hard, flat floor with one edge against a wall.</li>
+          <li>Stand on the paper with your heel lightly touching the wall.</li>
+          <li>Mark the tip of your longest toe, then measure the distance from the wall to the mark in centimetres.</li>
+          <li>Measure both feet and use the measurement of the longer foot.</li>
+          <li>Compare your measurement with the correct men's or women's size guide.</li>
+        </ol>
+        <p>
+          Footwear sizes are general references; fit can vary by style and manufacturer. Follow product-specific sizing
+          details where provided.
+        </p>
       </ContentSection>
 
       <ContentSection heading="Need Help Choosing Your Size?">
