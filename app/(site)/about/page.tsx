@@ -12,11 +12,11 @@ export default function AboutPage() {
         </p>
         <p>
           We create pieces that are made to be more than seasonal trends — from men's and women's leather jackets to bags,
-          clutches, vintage leather goods, and everyday leather accessories.
+          clutches, footwear, and everyday leather accessories.
         </p>
         <p>
-          Our collection includes carefully selected leather products such as jackets, bags, wallets, passport holders,
-          vintage leather books, leather gifts, and distinctive leather showpieces.
+          Our collection brings together carefully selected products, including leather jackets, bags, wallets, passport
+          holders, boots, shoes, and distinctive everyday essentials.
         </p>
       </ContentSection>
 
@@ -26,8 +26,7 @@ export default function AboutPage() {
           a piece.
         </p>
         <p>
-          At OGNLS, our approach is simple: create and curate leather goods that combine function, character, and timeless
-          style.
+          At OGNLS, our approach is simple: create and curate products that combine function, character, and timeless style.
         </p>
       </ContentSection>
 
