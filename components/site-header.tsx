@@ -71,7 +71,7 @@ export default function SiteHeader({ categories }: { categories: NavCategory[] }
                 type="button"
                 aria-label={menuOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={menuOpen}
-                onClick={() => setMenuOpen(v => !v)}
+                onClick={() => setMenuOpen((v) => !v)}
                 className="relative z-50 w-6 h-5 flex flex-col justify-between"
               >
                 <span
@@ -186,7 +186,7 @@ export default function SiteHeader({ categories }: { categories: NavCategory[] }
                 subOpen ? 'opacity-0 duration-200' : 'opacity-100 delay-200 duration-300'
               }`}
             >
-              {categories.map(category => {
+              {categories.map((category) => {
                 const href = `/c/${category.slug}`;
                 const itemClass = `text-left font-display text-3xl text-espresso transition-colors hover:text-brass ${
                   isActive(href) ? 'underline underline-offset-8 decoration-1' : ''
@@ -258,7 +258,7 @@ export default function SiteHeader({ categories }: { categories: NavCategory[] }
                     {activeParent.name}
                   </Link>
 
-                  {activeParent.children.map(child => {
+                  {activeParent.children.map((child) => {
                     const href = `/c/${child.slug}`;
                     return (
                       <Link
@@ -388,7 +388,7 @@ export default function SiteHeader({ categories }: { categories: NavCategory[] }
                   {activeParent.name}
                 </Link>
 
-                {activeParent.children.map(child => (
+                {activeParent.children.map((child) => (
                   <Link
                     key={child.slug}
                     href={`/c/${child.slug}`}

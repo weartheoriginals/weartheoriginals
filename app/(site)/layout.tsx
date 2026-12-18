@@ -21,11 +21,11 @@ async function getNavCategories() {
 
   const all = data ?? [];
   return all
-    .filter(c => !c.parent_id)
-    .map(c => ({
+    .filter((c) => !c.parent_id)
+    .map((c) => ({
       name: c.name,
       slug: c.slug,
-      children: all.filter(ch => ch.parent_id === c.id).map(ch => ({ name: ch.name, slug: ch.slug })),
+      children: all.filter((ch) => ch.parent_id === c.id).map((ch) => ({ name: ch.name, slug: ch.slug })),
     }));
 }
 
