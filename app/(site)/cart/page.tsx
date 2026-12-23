@@ -32,9 +32,12 @@ export default function CartPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-16">
         <div className="lg:col-span-2 divide-y divide-espresso/10 border-t border-espresso/10">
-          {items.map(item => (
-            <div key={item.lineId} className="flex gap-5 md:gap-6 py-6">
-              <Link href={`/p/${item.slug}`} className="shrink-0 w-24 md:w-32 aspect-3/4 overflow-hidden bg-umber/5">
+          {items.map((item) => (
+            <div key={item.lineId} className="flex flex-col gap-4 md:flex-row md:gap-6 py-6">
+              <Link
+                href={`/p/${item.slug}`}
+                className="shrink-0 w-full aspect-4/5 md:w-32 md:aspect-3/4 overflow-hidden bg-umber/5"
+              >
                 <img src={item.imageUrl} alt={item.name} className="h-full w-full object-cover" />
               </Link>
 
